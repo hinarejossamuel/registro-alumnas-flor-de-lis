@@ -73,10 +73,7 @@ function Shell({ onExit }: { onExit: () => void }) {
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-10 border-b border-rosa-borde bg-crema/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 pt-3">
-          <div>
-            <p className="font-titulo text-xl leading-tight text-ciruela">Flor de Lis · Cursos</p>
-            <p className="text-[11px] text-tinta-suave">Demo local · no es autenticación real</p>
-          </div>
+          <p className="font-titulo text-xl leading-tight text-ciruela">Flor de Lis · Cursos</p>
           <div className="flex items-center gap-2">
             <span className="rounded-full border border-rosa bg-white px-3 py-1 text-xs font-bold text-ciruela">Perfil: {PROFILE_LABEL[actor.profile]}</span>
             <Button variant="ghost" onClick={onExit} className="min-h-[32px] px-3 py-1 text-xs">

@@ -94,7 +94,7 @@ La semilla se guarda ya resuelta: los comandos **no se vuelven a ejecutar** al c
 12. **Historial.** Filtrá por registro y período (inclusivo). Cada evento muestra id, comando, fecha, perfil, motivo, versión anterior y nueva, y efecto.
 13. **Control.** La conciliación compara fichas, eventos, panel y exportación por curso y por estado. Debería decir «sin diferencias».
 14. **Fallo y recuperación.** Ajustes → «Hacer fallar el guardado». Cargá una alumna: aparece el aviso y el formulario conserva lo escrito. Desactivá la simulación desde el mismo aviso → «Reintentar guardado» guarda una sola vez.
-15. **Copia JSON.** En el pie: «Exportar copia JSON». Después «Validar copia para restaurar» con ese archivo (válido) y con uno editado a mano con un id repetido (se rechaza completo, sin tocar nada).
+15. **Copia JSON.** En el pie: «Descargar copia». Después «Restaurar desde una copia» con ese archivo (válido) y con uno editado a mano con un id repetido (se rechaza completo, sin tocar nada).
 16. **Recarga.** F5: los datos siguen ahí.
 
 ## Conciliación manual de un caso completo (HIFU 25D MAX, cupo 4)

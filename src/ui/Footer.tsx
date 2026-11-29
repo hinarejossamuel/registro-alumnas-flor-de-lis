@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react';
 import { useStore } from '../state/store';
 import { APP_CONFIG } from '../config/courses';
-import { STORAGE_KEY } from '../config/app';
 import { makeBackup, validateBackup, type ValidationReport } from '../domain/backup';
 import { Button, Confirm, Notice, downloadText } from './kit';
 
@@ -16,8 +15,8 @@ export function Footer() {
   const exportJson = () => {
     if (!state) return;
     const now = new Date().toISOString();
-    downloadText(`flordelis-cursos-copia-v${state.schemaVersion}-rev${state.revision}.json`, JSON.stringify(makeBackup(state, now), null, 2), 'application/json');
-    notify('ok', `Copia JSON exportada (esquema v${state.schemaVersion}, revisión ${state.revision}).`);
+    downloadText(`copia-flor-de-lis-${now.slice(0, 10)}.json`, JSON.stringify(makeBackup(state, now), null, 2), 'application/json');
+    notify('ok', 'Copia descargada. Guardala en un lugar seguro.');
   };
 
   const onFile = async (file: File | undefined) => {
@@ -31,19 +30,19 @@ export function Footer() {
     <footer className="mt-12 border-t border-rosa-borde bg-white/70">
       <div className="mx-auto max-w-6xl px-4 py-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
+          <div className="max-w-xl">
             <p className="font-titulo text-ciruela">Copia de seguridad</p>
-            <p className="text-xs text-tinta-suave">
-              Clave de almacenamiento: <code>{STORAGE_KEY}</code>
-              {state && ` · esquema v${state.schemaVersion} · revisión ${state.revision}`}
+            <p className="text-sm text-tinta-suave">
+              Los datos se guardan en este navegador. Descargá una copia seguido y guardala en un lugar seguro. Para recuperarla, elegí el archivo:
+              primero lo revisamos y después te pedimos confirmación.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Button onClick={exportJson} disabled={!state}>
-              Exportar copia JSON
+            <Button variant="primary" onClick={exportJson} disabled={!state}>
+              Descargar copia
             </Button>
             <Button onClick={() => fileRef.current?.click()} disabled={!canRestore}>
-              Validar copia para restaurar
+              Restaurar desde una copia
             </Button>
             <input ref={fileRef} type="file" accept="application/json,.json" className="sr-only" aria-label="Elegir copia JSON" onChange={(e) => onFile(e.target.files?.[0])} />
           </div>
@@ -82,9 +81,7 @@ export function Footer() {
           </div>
         )}
 
-        <p className="mt-6 text-xs text-tinta-suave">
-          Demo con datos sintéticos guardados solo en este navegador. La clave y los perfiles no son autenticación real. Clínica Dermatoestética Flor de Lis · Mar del Plata.
-        </p>
+        <p className="mt-6 text-xs text-tinta-suave">Clínica Dermatoestética Flor de Lis · Mar del Plata</p>
       </div>
 
       <Confirm
