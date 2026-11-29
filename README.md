@@ -4,7 +4,8 @@ Herramienta interna para que la Clínica Dermatoestética Flor de Lis (alias del
 
 Es una demo local: React + Tailwind CSS, persistencia en `localStorage` y datos 100 % sintéticos.
 
-- **URL de previsualización:** _pendiente. Se completa al publicar (Lovable / Vercel / Netlify)._
+- **URL de previsualización:** https://hinarejossamuel.github.io/registro-alumnas-flor-de-lis/ (clave `florDeLis2026`)
+- **Repositorio:** https://github.com/hinarejossamuel/registro-alumnas-flor-de-lis
 - **Especificación de dominio:** [docs/DOMINIO.md](docs/DOMINIO.md)
 - **Pruebas y resultados observados:** [docs/PRUEBAS.md](docs/PRUEBAS.md)
 
@@ -18,6 +19,10 @@ npm run dev      # http://localhost:5173
 npm test         # suite de dominio (Vitest)
 npm run build    # chequeo de tipos + build de producción en dist/
 ```
+
+### Publicación
+
+Cada push a `main` corre las pruebas, compila y publica en GitHub Pages con el workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml). El build usa `base: '/registro-alumnas-flor-de-lis/'` (ver `vite.config.ts`). Si el repo cambia de nombre, ajustá ese valor.
 
 Entrá con la clave **`florDeLis2026`** y elegí un perfil de demo (Operación, Revisor o Auditor).
 
